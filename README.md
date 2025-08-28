@@ -1,5 +1,5 @@
 # QuizApplication
-Quiz Application using .NET 8.0
+
 🚀 Features
 
 Create, manage, and take quizzes.
