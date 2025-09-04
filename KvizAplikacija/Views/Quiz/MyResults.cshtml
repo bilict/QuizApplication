@@ -1,0 +1,24 @@
+@model IEnumerable<QuizApp.Models.QuizResult>
+
+
+<h2>Moji rezultati</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Kviz</th>
+        <th>Rezultat</th>
+        <th>Datum</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Quiz?.Title</td>
+            <td>@r.Correct / @r.Total</td>
+            <td>@r.PlayedAt.ToLocalTime()</td>
+        </tr>
+    }
+    </tbody>
+</table>

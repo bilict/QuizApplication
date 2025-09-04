@@ -1,0 +1,23 @@
+@using Microsoft.AspNetCore.Identity
+@using QuizApp.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    ViewData["Title"] = "Početna";
+}
+
+<h2>Dobrodošli u QuizApp</h2>
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <p>
+        <a asp-controller="Quiz" asp-action="Index" class="btn btn-primary">Pogledaj dostupne kvizove</a>
+    </p>
+}
+else
+{
+    <div class="alert alert-warning">
+        <strong>Molimo ulogiraj se</strong> kako bi mogao pristupiti kvizu.
+    </div>
+
+}

@@ -1,0 +1,63 @@
+@model QuizApp.ViewModels.CreateQuizVm
+
+@{
+    ViewData["Title"] = "Kreiraj novi kviz";
+}
+
+<h2 class="quiz-title">@ViewData["Title"]</h2>
+
+<form asp-action="Create" method="post" class="quiz-form">
+    @Html.AntiForgeryToken()
+
+    <div class="quiz-field">
+        <label asp-for="Title">Naslov kviza</label>
+        <input asp-for="Title" class="input-text" />
+        <span asp-validation-for="Title" class="text-error"></span>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="validation-summary" style="background: rgba(255,0,0,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(255,0,0,0.3);">
+            <h4 style="color: #d22751; margin-top: 0;">Greške u formi:</h4>
+            <div asp-validation-summary="All" class="text-error"></div>
+        </div>
+    }
+
+    <div id="questions-container">
+        @for (var i = 0; i < Model.Questions.Count; i++)
+        {
+            <div class="question-block" data-index="@i">
+                <label>Pitanje @(i + 1)</label>
+                <input name="Questions[@i].Text" value="@Model.Questions[i].Text" class="input-text" placeholder="Unesite tekst pitanja..." />
+                @if (ViewData.ModelState[$"Questions[{i}].Text"]?.Errors.Count > 0)
+                {
+                    <span class="text-error">@ViewData.ModelState[$"Questions[{i}].Text"]?.Errors.First().ErrorMessage</span>
+                }
+
+                <div class="options-list">
+                    @for (var j = 0; j < Model.Questions[i].Options.Count; j++)
+                    {
+                        <div class="option-item">
+                            <input name="Questions[@i].Options[@j].Text" value="@Model.Questions[i].Options[j].Text" class="input-text" placeholder="Opcija @(j + 1)" />
+                            <input type="checkbox" name="Questions[@i].Options[@j].IsCorrect" value="true" @(Model.Questions[i].Options[j].IsCorrect ? "checked" : "") id="correct_@(i)_@(j)" />
+                            <label for="correct_@(i)_@(j)">✅ Točan odgovor</label>
+                            @if (ViewData.ModelState[$"Questions[{i}].Options[{j}].Text"]?.Errors.Count > 0)
+                            {
+                                <span class="text-error">@ViewData.ModelState[$"Questions[{i}].Options[{j}].Text"]?.Errors.First().ErrorMessage</span>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (ViewData.ModelState[$"Questions[{i}].Options"]?.Errors.Count > 0)
+                {
+                    <span class="text-error">@ViewData.ModelState[$"Questions[{i}].Options"]?.Errors.First().ErrorMessage</span>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" name="action" value="AddQuestion" class="btn btn-secondary">➕ Dodaj pitanje</button>
+        <button type="submit" name="action" value="Save" class="btn btn-primary">💾 Spremi kviz</button>
+    </div>
+</form>

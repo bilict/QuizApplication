@@ -1,0 +1,312 @@
+/* --- Reset / base --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* Tema / glassmorphism pozadina */
+:root[data-theme="light"] body {
+  background: linear-gradient(135deg, #a88cab, #8caba8);
+  color: #1f2430;
+}
+:root[data-theme="dark"] body {
+  background: linear-gradient(135deg, #121212, #2b2b2b);
+  color: #e8e8e8;
+}
+
+/* --- Glass navbar --- */
+.topbar-wrapper { padding: 16px; }
+.topnav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 16px;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+:root[data-theme="dark"] .glass {
+  background: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Brand */
+.brand {
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+/* Linkovi */
+.links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background .25s, color .25s, transform .06s;
+}
+.links a:hover { background: rgba(255,255,255,.18); }
+:root[data-theme="dark"] .links a:hover { background: rgba(255,255,255,.10); }
+
+/* Glavni gumbi */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 600;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: background .23s, color .23s, transform .06s;
+  display: inline-block;
+}
+.btn:hover { transform: translateY(-2px); }
+
+/* Varijante */
+.btn-primary   { background: #6f3f78; color: #fff; }
+.btn-secondary { background: #4a90e2; color: #fff; }
+.btn-danger    { background: #e74c3c; color: #fff; }
+.btn-success   { background: #4caf50; color: #fff; }
+
+/* Ikona za temu */
+.icon-btn {
+  margin-left: 8px;
+  width: 38px; height: 38px;
+  display: inline-grid; place-items: center;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,.85);
+  transition: background .25s, transform .06s;
+}
+.icon-btn:hover { background: #fff; transform: translateY(-1px); }
+:root[data-theme="dark"] .icon-btn {
+  background: rgba(255,255,255,.9);
+}
+:root[data-theme="dark"] .icon-btn:hover {
+  background: #fff;
+}
+
+/* Layout sadržaja / footer */
+.page-content {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.page-footer {
+  max-width: 1100px;
+  margin: 40px auto 24px auto;
+  padding: 0 16px;
+  color: rgba(255,255,255,.9);
+}
+
+/* Prijelazi */
+html { transition: color .25s, background .25s; }
+body, .glass, .links a, .btn, .icon-btn { transition: background .25s, color .25s; }
+
+/* === Quiz form styles === */
+.quiz-form {
+  background: rgba(255,255,255,0.18);
+  padding: 36px 42px;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: 38px auto 0 auto;
+  box-shadow: 0 6px 36px 0 rgba(50,0,60,0.10);
+}
+.quiz-form h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 2.1rem;
+  letter-spacing: -1px;
+}
+.quiz-field,
+.question-block {
+  margin-bottom: 22px;
+}
+
+.question-block {
+  background: rgba(255,255,255,0.1);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-bottom: 24px;
+}
+
+.question-block label {
+  font-size: 1.1em;
+  color: inherit;
+  margin-bottom: 8px;
+}
+
+.options-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.option-item input[type="text"] {
+  flex: 1;
+  margin: 0;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+:root[data-theme="dark"] .option-item input[type="text"] {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+
+.option-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #4caf50;
+  cursor: pointer;
+}
+
+.option-item label {
+  margin: 0;
+  font-size: 0.95em;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+.input-text {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(70,40,74,0.1);
+  font-size: 1.04em;
+  margin-top: 3px;
+  margin-bottom: 20px;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+}
+
+:root[data-theme="dark"] .input-text {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border-color: rgba(255,255,255,0.2);
+}
+.textarea-text {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(70,40,74,0.1);
+  font-family: inherit;
+  resize: vertical;
+  margin-top: 6px;
+  font-size: 1.04em;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+.text-error {
+  color: #d22751;
+  font-size: .97em;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+/* --- Form actions --- */
+.form-actions {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* Quiz naslov */
+.quiz-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin: 46px 0 20px 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* === Quiz play styles === */
+.quiz-play {
+  background: rgba(255,255,255,0.17);
+  padding: 36px 44px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 38px auto;
+  box-shadow: 0 6px 36px 0 rgba(50,0,60,0.08);
+}
+.quiz-play .question-card {
+  margin-bottom: 20px;
+}
+.quiz-play .question-text {
+  background-color: #4a90e2;
+  color: #fff;
+  padding: 22px 0 18px 0;
+  border-radius: 10px;
+  font-size: 1.18rem;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.quiz-play .options-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 6px;
+}
+.quiz-play .option-item {
+  background: #fff;
+  padding: 13px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background .16s;
+  font-size: 1.08em;
+  border: 1.5px solid #ececec;
+  box-shadow: 0 2px 8px 0 rgba(70,60,110,0.06);
+}
+.quiz-play .option-item:hover {
+  background: rgba(74, 144, 226, 0.10);
+}
+.quiz-play .option-item input {
+  margin-right: 10px;
+  accent-color: #4a90e2;
+}
+
+/* Quiz play form actions */
+.quiz-play .form-actions {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  margin-top: 28px;
+}

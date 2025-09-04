@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using QuizApp.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - QuizApp</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <script>
+        (function () {
+            const pref = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', pref);
+        })();
+    </script>
+</head>
+<body>
+<header class="topbar-wrapper">
+    <nav class="topnav glass">
+        <a class="brand" href="/">KvizAplikacija</a>
+
+        <div class="links">
+            <a href="/">Početna</a>
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+            <a href="/Quiz/MyResults">Moji rezultati</a>
+            <a asp-controller="Quiz" asp-action="Index" class="btn btn-secondary">Igraj kviz</a>
+
+            @* Prikaz linka za kreiranje kviza samo ako je korisnik admin *@
+            @if (ViewData["IsAdmin"] != null && (bool)ViewData["IsAdmin"])
+            {
+            <a href="/Quiz/Create">Kreiraj kviz</a>
+            }
+
+            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-primary">Odjava</button>
+            </form>
+            }
+            else
+            {
+            <a href="/Account/Register" class="btn btn-secondary">Registracija</a>
+            <a href="/Account/Login" class="btn btn-primary">Prijava</a>
+            }
+        </div>
+
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Promijeni temu" title="Promijeni temu">🌙</button>
+    </nav>
+</header>
+
+<main class="page-content">
+    @RenderBody()
+</main>
+
+<footer class="page-footer">
+    <p>&copy; @DateTime.Now.Year - QuizApp</p>
+</footer>
+
+@RenderSection("Scripts", required: false)
+
+<script>
+    const btn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    function setIcon() {
+        btn.textContent = html.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+    }
+
+    btn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        setIcon();
+    });
+
+    setIcon();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+@model QuizApp.ViewModels.LoginVm
+
+@{
+    ViewData["Title"] = "Prijava";
+}
+
+<div class="quiz-form">
+    <h2>Prijava</h2>
+
+    <form asp-action="Login" method="post">
+        <div class="quiz-field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="input-text" />
+            <span asp-validation-for="Email" class="text-error"></span>
+        </div>
+
+        <div class="quiz-field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" class="input-text" />
+            <span asp-validation-for="Password" class="text-error"></span>
+        </div>
+
+        <div class="quiz-field">
+            <input asp-for="RememberMe" type="checkbox" />
+            <label asp-for="RememberMe"></label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Prijava</button>
+        </div>
+    </form>
+</div>

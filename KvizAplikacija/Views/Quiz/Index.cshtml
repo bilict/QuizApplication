@@ -1,0 +1,17 @@
+@model IEnumerable<QuizApp.Models.Quiz>
+
+@{
+    ViewData["Title"] = "Dostupni kvizovi";
+}
+
+<h2>Dostupni kvizovi</h2>
+
+<ul>
+    @foreach (var quiz in Model)
+    {
+        <li>
+            @quiz.Title
+            <a asp-controller="Quiz" asp-action="Play" asp-route-id="@quiz.Id">Igraj</a>
+        </li>
+    }
+</ul>

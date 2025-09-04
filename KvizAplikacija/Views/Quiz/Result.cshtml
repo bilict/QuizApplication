@@ -1,0 +1,11 @@
+@model QuizApp.ViewModels.QuizResultVm
+
+<h2 class="quiz-title">Rezultat kviza: @Model.Quiz.Title</h2>
+
+<div class="quiz-play">
+    <p>Igrao/la: @Model.PlayedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</p>
+
+    <div class="form-actions">
+        <a asp-action="Index" class="btn btn-secondary">⬅️ Nazad na kvizove</a>
+    </div>
+</div>
